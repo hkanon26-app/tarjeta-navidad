@@ -1,0 +1,435 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+  <meta charset="UTF-8">
+  <title>Feliz Navidad Mi Amor</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <!-- Google Fonts -->
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Pacifico&family=Permanent+Marker&family=Kaushan+Script&display=swap" rel="stylesheet">
+
+  <style>
+    * {
+      margin: 0;
+      padding: 0;
+      box-sizing: border-box;
+    }
+
+    body {
+      min-height: 100vh;
+      background: #111;
+      display: flex;
+      justify-content: center;
+      align-items: center;
+      overflow-x: hidden;
+    }
+
+    .card {
+      width: 900px;
+      max-width: 95%;
+      background: #9b0f0f;
+      padding: 50px;
+      border-radius: 14px;
+      color: #f8f1e7;
+      position: relative;
+      overflow: visible;
+      margin: 50px;
+    }
+
+    /* Títulos */
+    .card-header {
+      text-align: center;
+      margin-bottom: 40px;
+      position: relative;
+      z-index: 5;
+    }
+
+    .card-header h1 {
+      font-family: "Pacifico", cursive;
+      font-size: 64px;
+    }
+
+    .card-header h2 {
+      font-family: "Permanent Marker", cursive;
+      font-size: 32px;
+    }
+
+    /* Grid */
+    .card-content {
+      display: grid;
+      grid-template-columns: repeat(2, 1fr);
+      gap: 40px;
+      position: relative;
+      z-index: 5;
+    }
+
+    .text-block p {
+      font-family: "Kaushan Script", cursive;
+      font-size: 24px;
+      line-height: 1.45;
+    }
+
+    /* Fotos */
+    .photo {
+      width: 200px;
+      height: 200px;
+      perspective: 1200px;
+      cursor: pointer;
+      position: relative;
+      z-index: 10;
+    }
+
+    .photo-inner {
+      width: 100%;
+      height: 100%;
+      transform-style: preserve-3d;
+      transition: transform 1s;
+      position: relative;
+    }
+
+    .photo.flipped .photo-inner {
+      transform: rotateY(180deg);
+    }
+
+    /* Estrella */
+    .photo-front {
+      position: absolute;
+      inset: 0;
+      background: linear-gradient(45deg, gold, #ffd700, orange);
+      clip-path: polygon(
+        50% 0%, 62% 38%, 100% 50%, 62% 62%,
+        50% 100%, 38% 62%, 0% 50%, 38% 38%
+      );
+      backface-visibility: hidden;
+      animation: starPulse 2.5s ease-in-out infinite;
+      z-index: 1;
+    }
+
+    @keyframes starPulse {
+      0%,100% { filter: drop-shadow(0 0 20px gold); }
+      50% { filter: drop-shadow(0 0 50px gold); }
+    }
+
+    /* Foto */
+    .photo-back {
+      position: absolute;
+      inset: 0;
+      border-radius: 50%;
+      overflow: hidden;
+      transform: rotateY(180deg);
+      backface-visibility: hidden;
+      z-index: 2;
+    }
+
+    .photo-back::after {
+      content: "";
+      position: absolute;
+      inset: -40px;
+      background: radial-gradient(circle, rgba(255,255,255,.9), transparent 70%);
+      opacity: 0;
+      pointer-events: none;
+    }
+
+    .photo.flipped .photo-back::after {
+      animation: revealGlow 1s ease-out;
+    }
+
+    @keyframes revealGlow {
+      from { transform: scale(.3); opacity: 1; }
+      to { transform: scale(1.5); opacity: 0; }
+    }
+
+    .photo-back img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+    }
+
+    /* Marco de luces */
+    .lights-frame {
+      position: absolute;
+      inset: 12px;
+      pointer-events: none;
+      z-index: 30;
+    }
+
+    .light {
+      position: absolute;
+      width: 8px;
+      height: 8px;
+      border-radius: 50%;
+      animation: blink 1.6s infinite alternate;
+    }
+
+    .light.red { background:red; box-shadow:0 0 8px red; }
+    .light.green { background:lime; box-shadow:0 0 8px lime; }
+    .light.blue { background:dodgerblue; box-shadow:0 0 8px dodgerblue; }
+    .light.yellow { background:gold; box-shadow:0 0 8px gold; }
+
+    @keyframes blink {
+      from { opacity:.3 }
+      to { opacity:1 }
+    }
+
+    /* Decoraciones */
+    .decorations {
+      position: absolute;
+      inset: 0;
+      pointer-events: none;
+      overflow: hidden;
+      z-index: 25;
+    }
+
+    .deco {
+      position: absolute;
+      font-size: 30px;
+      animation: float 3s ease-in-out infinite;
+      filter: drop-shadow(0 0 10px rgba(255,215,0,0.8));
+    }
+
+    .deco:nth-child(1) { left: 5%; top: 10%; animation-delay: 0s; }
+    .deco:nth-child(2) { right: 8%; top: 15%; animation-delay: 0.5s; }
+    .deco:nth-child(3) { left: 10%; top: 40%; animation-delay: 1s; }
+    .deco:nth-child(4) { right: 12%; top: 45%; animation-delay: 1.5s; }
+    .deco:nth-child(5) { left: 8%; bottom: 30%; animation-delay: 2s; }
+    .deco:nth-child(6) { right: 10%; bottom: 35%; animation-delay: 2.5s; }
+    .deco:nth-child(7) { left: 15%; top: 70%; animation-delay: 0.8s; }
+    .deco:nth-child(8) { right: 15%; bottom: 15%; animation-delay: 1.8s; }
+    .deco:nth-child(9) { left: 50%; top: 5%; animation-delay: 1.2s; }
+    .deco:nth-child(10) { left: 50%; bottom: 10%; animation-delay: 2.2s; }
+
+    @keyframes float {
+      0%, 100% { transform: translateY(0px) rotate(0deg); }
+      50% { transform: translateY(-15px) rotate(5deg); }
+    }
+
+    /* Cascada */
+    .sparkle-layer {
+      position: fixed;
+      inset: 0;
+      pointer-events: none;
+      z-index: 100;
+    }
+
+    .sparkle {
+      position: absolute;
+      top: -10px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #fff, transparent 70%);
+      animation: sparkleFall linear;
+      pointer-events: none;
+      filter: drop-shadow(0 0 6px rgba(255,255,255,.9));
+    }
+
+    @keyframes sparkleFall {
+      0% { 
+        transform: translateY(-10px) translateX(0); 
+        opacity: 0;
+      }
+      10% {
+        opacity: 1;
+      }
+      90% {
+        opacity: 1;
+      }
+      100% { 
+        transform: translateY(110vh) translateX(var(--drift)); 
+        opacity: 0;
+      }
+    }
+
+    /* Responsive */
+    @media (max-width:768px) {
+      .card-content { grid-template-columns: 1fr; }
+      .card-header h1 { font-size: 48px; }
+      .card-header h2 { font-size: 24px; }
+      .text-block p { font-size: 20px; }
+    }
+  </style>
+</head>
+
+<body>
+
+  <main class="card">
+
+    <!-- Marco de luces -->
+    <div class="lights-frame"></div>
+
+    <!-- Título -->
+    <header class="card-header">
+      <h1>Feliz Navidad</h1>
+      <h2>Mi amor</h2>
+    </header>
+
+    <!-- Contenido -->
+    <section class="card-content">
+
+      <article class="text-block left">
+        <p>
+          Gracias por estar conmigo en cada alegría y en cada tropiezo.
+          Gracias por tu fuerza, tu ternura y por quedarte incluso cuando
+          todo es un reto.
+        </p>
+      </article>
+
+      <figure class="photo top-right">
+        <div class="photo-inner">
+          <div class="photo-front"></div>
+          <div class="photo-back">
+            <img src="recursos/IMG_20211216_000546719.jpg" alt="Foto 1">
+          </div>
+        </div>
+      </figure>
+
+      <figure class="photo middle-left">
+        <div class="photo-inner">
+          <div class="photo-front"></div>
+          <div class="photo-back">
+            <img src="recursos/IMG_20211216_000643729.jpg" alt="Foto 2">
+          </div>
+        </div>
+      </figure>
+
+      <article class="text-block right">
+        <p>
+          El amor real es caminar juntos incluso cuando el camino es
+          complicado. Cada desafío nos hace mas fuertes.
+        </p>
+      </article>
+
+      <article class="text-block bottom-left">
+        <p>
+          Cuando pienso en el futuro, te veo ahí a mi lado.
+          Construyendo una vida más feliz, más tranquila y llena de sueños.
+        </p>
+      </article>
+
+      <figure class="photo bottom-right">
+        <div class="photo-inner">
+          <div class="photo-front"></div>
+          <div class="photo-back">
+            <img src="recursos/5071108272424684494.jpg" alt="Foto 3">
+          </div>
+        </div>
+      </figure>
+
+    </section>
+
+    <!-- Decoraciones -->
+    <div class="decorations">
+      <span class="deco">⭐</span>
+      <span class="deco">✨</span>
+      <span class="deco">🎁</span>
+      <span class="deco">🎄</span>
+      <span class="deco">✨</span>
+      <span class="deco">⭐</span>
+      <span class="deco">❄️</span>
+      <span class="deco">🎅</span>
+      <span class="deco">⭐</span>
+      <span class="deco">✨</span>
+    </div>
+
+  </main>
+
+  <!-- Capa de escarcha -->
+  <div class="sparkle-layer"></div>
+
+  <script>
+    document.addEventListener("DOMContentLoaded", () => {
+
+      /* Cascada de destellos */
+      const sparkleLayer = document.querySelector(".sparkle-layer");
+
+      function createSparkle() {
+        const s = document.createElement("span");
+        s.classList.add("sparkle");
+
+        const size = Math.random() * 5 + 3;
+        s.style.width = size + "px";
+        s.style.height = size + "px";
+
+        s.style.left = Math.random() * 100 + "vw";
+        
+        const drift = (Math.random() - 0.5) * 100;
+        s.style.setProperty('--drift', drift + 'px');
+        
+        const duration = 5 + Math.random() * 6;
+        s.style.animationDuration = duration + "s";
+
+        sparkleLayer.appendChild(s);
+
+        setTimeout(() => s.remove(), duration * 1000 + 1000);
+      }
+
+      setInterval(createSparkle, 60);
+
+      /* Flip estrellas con efecto burst */
+      document.querySelectorAll(".photo").forEach(photo => {
+        photo.addEventListener("click", () => {
+          photo.classList.toggle("flipped");
+          burst(photo);
+        });
+      });
+
+      function burst(el) {
+        for (let i = 0; i < 16; i++) {
+          const p = document.createElement("span");
+          p.style.position = "absolute";
+          p.style.width = "6px";
+          p.style.height = "6px";
+          p.style.borderRadius = "50%";
+          p.style.background = "white";
+          p.style.left = "50%";
+          p.style.top = "50%";
+          p.style.boxShadow = "0 0 12px white";
+          p.style.zIndex = "100";
+          el.appendChild(p);
+
+          const angle = Math.random() * Math.PI * 2;
+          const dist = 90 + Math.random() * 30;
+
+          p.animate([
+            { transform: "translate(-50%,-50%) scale(1)", opacity: 1 },
+            { transform: `translate(${Math.cos(angle) * dist}px,${Math.sin(angle) * dist}px) scale(0)`, opacity: 0 }
+          ], { duration: 900, easing: "ease-out" });
+
+          setTimeout(() => p.remove(), 900);
+        }
+      }
+
+      /* Marco luces */
+      const frame = document.querySelector(".lights-frame");
+      const colors = ["red", "green", "blue", "yellow"];
+      const spacing = 14;
+
+      const rect = frame.getBoundingClientRect();
+      const w = rect.width;
+      const h = rect.height;
+
+      /* arriba y abajo */
+      for (let x = 0; x <= w; x += spacing) {
+        addLight(x, 0);
+        addLight(x, h);
+      }
+
+      /* lados */
+      for (let y = spacing; y <= h - spacing; y += spacing) {
+        addLight(0, y);
+        addLight(w, y);
+      }
+
+      function addLight(x, y) {
+        const l = document.createElement("span");
+        l.className = "light " + colors[Math.floor(Math.random() * colors.length)];
+        l.style.left = x + "px";
+        l.style.top = y + "px";
+        l.style.animationDelay = Math.random() * 2 + "s";
+        frame.appendChild(l);
+      }
+
+    });
+  </script>
+</body>
+</html>
